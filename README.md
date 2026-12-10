@@ -1,6 +1,6 @@
 # News Dashboard
 
-This was originally a test set for ITV, which I have since dropped into a fresh instance of Vite to continue building out.
+This was originally a test set, which I have since dropped into a fresh instance of Vite to continue building out.
 
 :heavy_check_mark: Code in pure React / TypeScript
 
@@ -8,13 +8,9 @@ This was originally a test set for ITV, which I have since dropped into a fresh 
 
 ## Original specs
 
-More can be built out here as per the original specs of the test listed below:
+More can be built out here as per the original specs of the test, summarised below.
 
-### The Tasks
-
-1. Code review: Comment on the pull request offering solutions and suggestions to improve the codebase. We have introduced a couple of errors to the application code that will stop the application running properly. Using the tools available to you find and correct the problems.
-
-2. Add tests: Commit unit tests to the pull request to ensure the code works the way you expect.
+The test was a small React news app with a few bugs deliberately added. The tasks were to review its pull request with suggested improvements, find and fix the bugs stopping it from running, and add unit tests.
 
 ### Interview had emphasis on...
 
