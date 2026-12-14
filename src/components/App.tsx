@@ -14,6 +14,8 @@ const App = () => {
     setTilesArray([]);
     setDataLoaded(false);
     getNewsData(setDataLoaded).then((data) => {
+      // nothing to set if the request failed
+      if (!data) return;
       // these can then be set here
       setTilesTitle(data.title);
       setTilesArray(data.items);
@@ -22,7 +24,7 @@ const App = () => {
 
   return (
     <div className="App">
-      <header className="App-header">ITV News</header>
+      <header className="App-header">News Dashboard</header>
       {!dataLoaded && <div>Loading...</div>}
       {dataLoaded && !tilesArray.length && <div>No data</div>}
       {tilesArray.length > 0 && (

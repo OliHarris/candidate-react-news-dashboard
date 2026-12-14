@@ -12,7 +12,7 @@ describe("initial default tests", () => {
 
   test("Renders the main page", () => {
     render(<App />);
-    const buttonElement = screen.getByText(/ITV News/i);
+    const buttonElement = screen.getByText(/News Dashboard/i);
     expect(buttonElement).toBeInTheDocument();
   });
 });
@@ -38,6 +38,19 @@ describe("app-page-tests", () => {
     // our desired output
     const newsData = noNews;
     const getSpy = jest.spyOn(axios, "get").mockResolvedValueOnce(newsData);
+
+    render(<App />);
+
+    const noDataMessage = await screen.findByText("No data");
+    expect(noDataMessage).toBeInTheDocument();
+
+    getSpy.mockRestore();
+  });
+
+  test("Load app page when the news endpoint fails", async () => {
+    const getSpy = jest
+      .spyOn(axios, "get")
+      .mockRejectedValueOnce(new Error("Network Error"));
 
     render(<App />);
 

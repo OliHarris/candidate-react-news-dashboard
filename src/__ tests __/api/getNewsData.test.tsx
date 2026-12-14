@@ -16,7 +16,7 @@ describe("get-news-data-tests", () => {
 
   test("Return news list", async () => {
     // our desired output
-    const newsData = news;
+    const newsData = news.data;
 
     // prepare the response we want to get from axios
     const mockedResponse: AxiosResponse = {
@@ -33,7 +33,18 @@ describe("get-news-data-tests", () => {
     expect(axios.get).not.toHaveBeenCalled();
     const data = await getNewsData(() => {});
     expect(axios.get).toHaveBeenCalled();
-    expect(data).toEqual(newsData);
+    expect(data?.title).toEqual("Latest Space News");
+    expect(data?.items.length).toEqual(newsData.results.length);
+    // check the first article has been mapped correctly
+    const [article] = newsData.results;
+    expect(data?.items[0]).toEqual({
+      title: article.title,
+      link: article.url,
+      summary: article.summary,
+      image: { description: article.title, url: article.image_url },
+      author: article.authors[0],
+      displayDate: article.published_at,
+    });
   });
 
   test("Test news endpoint error", async () => {

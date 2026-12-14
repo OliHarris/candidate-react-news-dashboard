@@ -59,7 +59,7 @@ const Tile = ({
           <span className={styles["tile__heading"]}>
             <a
               className={styles["tile__heading-link"]}
-              href={"https://www.itv.com/" + link}
+              href={link}
               target="_blank"
             >
               {heading}

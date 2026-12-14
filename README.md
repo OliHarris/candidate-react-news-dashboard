@@ -38,11 +38,17 @@ Will perform a launch of the test suite; generating a fully 100% covered report.
 
 ## NOTE1:
 
+The news feed supplied with the test has been swapped for the free Spaceflight News API:
+
+https://api.spaceflightnewsapi.net/v4/docs/
+
+## NOTE2:
+
 As this is a Vite app, I installed Jest unit-tests using:
 
 https://dev.to/hannahadora/jest-testing-with-vite-and-react-typescript-4bap
 
-## NOTE2:
+## NOTE3:
 
 As this is a Vite app, I hosted it on GitHub pages using this guide:
 
